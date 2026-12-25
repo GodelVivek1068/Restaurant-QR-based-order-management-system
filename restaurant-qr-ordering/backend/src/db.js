@@ -1,0 +1,10 @@
+import Database from 'better-sqlite3';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+const dir = path.dirname(fileURLToPath(import.meta.url));
+const db = new Database(process.env.DB_FILE || path.join(dir, '..', 'data.db'));
+db.pragma('journal_mode = WAL');
+db.pragma('foreign_keys = ON');
+db.exec(fs.readFileSync(path.join(dir, 'schema.sql'), 'utf8'));
+export default db;
